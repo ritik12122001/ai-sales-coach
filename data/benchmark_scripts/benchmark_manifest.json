@@ -1,0 +1,285 @@
+[
+  {
+    "id": "visit_01_strong_pharma_en",
+    "audio_path": "data/sample_audio/visit_01_strong_pharma_en.wav",
+    "language": "en",
+    "rep_id": "REP-101",
+    "rep_name": "Rahul Verma",
+    "store_name": "City Care Pharmacy",
+    "duration_s": 116.58,
+    "reference_transcript": "Good morning sir, I am Rahul from Cipla. How has overall business and monthly prescription billing been this week? Good morning Rahul. Business is steady and patient footfall is up about fifteen percent compared to last month. That is great to hear. Which therapeutic categories or products are seeing the strongest current demand right now? Respiratory and cough syrup demand is very high because of the weather change. Azithro 500 tablets and Asthalin inhalers are moving fast. How is your current stock availability for Azithro 500 and Asthalin inhalers? Azithro 500 is running low with only 6 strips left on the shelf, and Cofsils syrup is completely out of stock. Got it. Are our pricing and retail margins comfortable for your pharmacy, and how is product movement on the last batch? Your margins are fair at twenty percent, and existing batches are turning over within two weeks with no near expiry stock. We also have a promotional trade scheme running this month if you want to check it out later. Is there any delivery or credit concern holding back your order? Earlier distributor delivery was delayed by two days, which worried me slightly. I will talk to the stockist today so your invoice gets priority morning dispatch tomorrow. Shall we book a replenishment order of 30 strips of Azithro 500 and 20 bottles of Cofsils syrup? Yes, please book 30 strips of Azithro 500 and 20 bottles of Cofsils syrup for tomorrow morning delivery.",
+    "turns": [],
+    "gold_entities": {
+      "products": [
+        "Cipla",
+        "Azithro 500",
+        "Asthalin",
+        "Cofsils"
+      ],
+      "competitors": [],
+      "stock_signals": [
+        "Azithro 500 low stock 6 strips",
+        "Cofsils syrup out of stock"
+      ],
+      "pricing_schemes": [
+        "margins 20 percent",
+        "promotional trade scheme"
+      ],
+      "objections": [
+        "distributor delivery delayed"
+      ],
+      "commitments": [
+        "priority morning dispatch tomorrow",
+        "book 30 strips Azithro 500 and 20 bottles Cofsils syrup"
+      ]
+    },
+    "gold_checklist": {
+      "business_performance": "covered_and_answered",
+      "current_demand": "covered_and_answered",
+      "stock_availability": "covered_and_answered",
+      "competitor_activity": "missed_not_covered",
+      "pricing_concerns": "covered_and_answered",
+      "product_requirements": "missed_not_covered",
+      "promotional_schemes": "discussed_but_incomplete",
+      "product_movement": "covered_and_answered",
+      "objections": "covered_and_answered",
+      "order_replenishment": "covered_and_answered"
+    }
+  },
+  {
+    "id": "visit_02_gaps_objection_en",
+    "audio_path": "data/sample_audio/visit_02_gaps_objection_en.m4a",
+    "language": "en",
+    "rep_id": "REP-102",
+    "rep_name": "Sneha Nair",
+    "store_name": "Sunrise Medicos",
+    "duration_s": 77.18,
+    "reference_transcript": "Hello sir, checking in from our team. How is the store footfall and business going? Business is okay, though footfall is slightly slow on weekday mornings. Which competing brands are active in your pharmacy right now? Mankind and Sun Pharma are pushing hard. Sun Pharma is offering an extra 5 percent margin on respiratory syrups. Understood. How is stock on Budecort Respules and Montair LC? Montair LC is completely out of stock since yesterday, and Budecort Respules has only 4 boxes remaining. Are doctors asking for any new pack sizes? Yes, doctors are prescribing sugar free cough syrup and pediatric Azithro drops. Honestly, my main objection is near expiry unsold stock from three months ago and credit terms. Nobody has settled the expiry return yet. Okay, I hear you on that. Let us catch up again next week when you have time.",
+    "turns": [],
+    "gold_entities": {
+      "products": [
+        "Budecort Respules",
+        "Montair LC",
+        "Azithro"
+      ],
+      "competitors": [
+        "Mankind",
+        "Sun Pharma"
+      ],
+      "stock_signals": [
+        "Montair LC out of stock",
+        "Budecort Respules 4 boxes"
+      ],
+      "pricing_schemes": [
+        "Sun Pharma extra 5 percent margin"
+      ],
+      "objections": [
+        "near expiry unsold stock and credit terms"
+      ],
+      "commitments": []
+    },
+    "gold_checklist": {
+      "business_performance": "covered_and_answered",
+      "current_demand": "missed_not_covered",
+      "stock_availability": "covered_and_answered",
+      "competitor_activity": "covered_and_answered",
+      "pricing_concerns": "covered_and_answered",
+      "product_requirements": "covered_and_answered",
+      "promotional_schemes": "missed_not_covered",
+      "product_movement": "covered_and_answered",
+      "objections": "discussed_but_incomplete",
+      "order_replenishment": "missed_not_covered"
+    }
+  },
+  {
+    "id": "visit_03_hinglish_code_switch",
+    "audio_path": "data/sample_audio/visit_03_hinglish_code_switch.wav",
+    "language": "hi",
+    "rep_id": "REP-103",
+    "rep_name": "Amit Sharma",
+    "store_name": "Bharat Medical Store",
+    "duration_s": 60.44,
+    "reference_transcript": "Namaste sir, kaise hain? Store ka business aur monthly sales flow kaisa chal raha hai? Namaste Amit. Business kaafi achha chal raha hai, fever aur cough syrup ki demand bahut high hai. Hamare Cofsils syrup aur Azithro 500 ka stock available hai kya? Azithro 500 ka stock khatam hai, aur Cofsils ki sirf 5 bottles bachi hain. Competitor brands mein koi aur company extra offer ya scheme de rahi hai kya? Haan, Alkem aur Mankind wale ten plus one scheme de rahe hain. Hamari bhi 10 plus 1 bonus scheme chal rahi hai is mahine, aur margin bhi 20 percent milta hai. Thik hai, mujhe 20 strips Azithro 500 aur 11 bottles Cofsils kal morning mein bhej do.",
+    "turns": [],
+    "gold_entities": {
+      "products": [
+        "Cofsils",
+        "Azithro 500"
+      ],
+      "competitors": [
+        "Alkem",
+        "Mankind"
+      ],
+      "stock_signals": [
+        "Azithro 500 out of stock",
+        "Cofsils 5 bottles"
+      ],
+      "pricing_schemes": [
+        "10 plus 1 bonus scheme",
+        "margin 20 percent"
+      ],
+      "objections": [],
+      "commitments": [
+        "20 strips Azithro 500 and 11 bottles Cofsils tomorrow morning"
+      ]
+    },
+    "gold_checklist": {
+      "business_performance": "covered_and_answered",
+      "current_demand": "covered_and_answered",
+      "stock_availability": "covered_and_answered",
+      "competitor_activity": "covered_and_answered",
+      "pricing_concerns": "covered_and_answered",
+      "product_requirements": "missed_not_covered",
+      "promotional_schemes": "covered_and_answered",
+      "product_movement": "missed_not_covered",
+      "objections": "missed_not_covered",
+      "order_replenishment": "covered_and_answered"
+    }
+  },
+  {
+    "id": "visit_04_noisy_overlap_stress",
+    "audio_path": "data/sample_audio/visit_04_noisy_overlap_stress.wav",
+    "language": "en",
+    "rep_id": "REP-101",
+    "rep_name": "Rahul Verma",
+    "store_name": "Janata Chemist Corner",
+    "duration_s": 39.07,
+    "reference_transcript": "Good afternoon sir. How is business performance in your store this month? Afternoon Rahul. Sales are stable, respiratory demand is picking up. How many strips of Azithro 500 do you currently have in stock? [unclear] Okay no problem. Should we check active schemes and book an order of 15 boxes of Asthalin? Yes please send 15 boxes of Asthalin tomorrow.",
+    "turns": [],
+    "gold_entities": {
+      "products": [
+        "Azithro 500",
+        "Asthalin"
+      ],
+      "competitors": [],
+      "stock_signals": [],
+      "pricing_schemes": [
+        "active schemes"
+      ],
+      "objections": [],
+      "commitments": [
+        "send 15 boxes of Asthalin tomorrow"
+      ]
+    },
+    "gold_checklist": {
+      "business_performance": "covered_and_answered",
+      "current_demand": "covered_and_answered",
+      "stock_availability": "discussed_but_incomplete",
+      "competitor_activity": "missed_not_covered",
+      "pricing_concerns": "missed_not_covered",
+      "product_requirements": "missed_not_covered",
+      "promotional_schemes": "discussed_but_incomplete",
+      "product_movement": "missed_not_covered",
+      "objections": "missed_not_covered",
+      "order_replenishment": "covered_and_answered"
+    }
+  },
+  {
+    "id": "visit_05_followup_improved_en",
+    "audio_path": "data/sample_audio/visit_05_followup_improved_en.wav",
+    "language": "en",
+    "rep_id": "REP-101",
+    "rep_name": "Rahul Verma",
+    "store_name": "Apex Health Pharmacy",
+    "duration_s": 92.52,
+    "reference_transcript": "Good morning sir. How has overall monthly sales and business performance been this week? Morning Rahul. Overall billing grew twenty percent thanks to high respiratory and antibiotic demand. Which competing brands are performing well in respiratory, and are they offering extra trade margins? Alkem and Lupin are pushing inhalers, though patients still prefer Cipla Budecort and Asthalin. Great to hear. How is your stock availability and product movement on Budecort and Azithro 500? Movement is fast with zero near expiry packs, though Azithro 500 is down to 5 strips. Are you comfortable with our PTR pricing and margins, and are doctors asking for any new pack sizes? Pricing and margins are good. Doctors did ask for sugar free Cofsils syrup in a 100 ml pack. Noted on the 100 ml pack. Also we are running a 10 plus 1 bonus strip scheme on Azithro 500 this month. Any objections on credit or delivery? No objections at all, delivery has been on time. Please book 30 strips of Azithro 500 under the 10 plus 1 scheme for tomorrow.",
+    "turns": [
+      {
+        "speaker": "Sales Rep",
+        "start_s": 0.25,
+        "end_s": 7.59,
+        "text": "Good morning sir. How has overall monthly sales and business performance been this week?"
+      },
+      {
+        "speaker": "Retailer",
+        "start_s": 8.04,
+        "end_s": 16.35,
+        "text": "Morning Rahul. Overall billing grew twenty percent thanks to high respiratory and antibiotic demand."
+      },
+      {
+        "speaker": "Sales Rep",
+        "start_s": 16.8,
+        "end_s": 24.33,
+        "text": "Which competing brands are performing well in respiratory, and are they offering extra trade margins?"
+      },
+      {
+        "speaker": "Retailer",
+        "start_s": 24.78,
+        "end_s": 31.67,
+        "text": "Alkem and Lupin are pushing inhalers, though patients still prefer Cipla Budecort and Asthalin."
+      },
+      {
+        "speaker": "Sales Rep",
+        "start_s": 32.12,
+        "end_s": 40.74,
+        "text": "Great to hear. How is your stock availability and product movement on Budecort and Azithro 500?"
+      },
+      {
+        "speaker": "Retailer",
+        "start_s": 41.19,
+        "end_s": 48.51,
+        "text": "Movement is fast with zero near expiry packs, though Azithro 500 is down to 5 strips."
+      },
+      {
+        "speaker": "Sales Rep",
+        "start_s": 48.96,
+        "end_s": 56.88,
+        "text": "Are you comfortable with our PTR pricing and margins, and are doctors asking for any new pack sizes?"
+      },
+      {
+        "speaker": "Retailer",
+        "start_s": 57.33,
+        "end_s": 66.23,
+        "text": "Pricing and margins are good. Doctors did ask for sugar free Cofsils syrup in a 100 ml pack."
+      },
+      {
+        "speaker": "Sales Rep",
+        "start_s": 66.68,
+        "end_s": 80.82,
+        "text": "Noted on the 100 ml pack. Also we are running a 10 plus 1 bonus strip scheme on Azithro 500 this month. Any objections on credit or delivery?"
+      },
+      {
+        "speaker": "Retailer",
+        "start_s": 81.27,
+        "end_s": 92.07,
+        "text": "No objections at all, delivery has been on time. Please book 30 strips of Azithro 500 under the 10 plus 1 scheme for tomorrow."
+      }
+    ],
+    "gold_entities": {
+      "products": [
+        "Cipla",
+        "Budecort",
+        "Asthalin",
+        "Azithro 500",
+        "Cofsils"
+      ],
+      "competitors": [
+        "Alkem",
+        "Lupin"
+      ],
+      "stock_signals": [
+        "Azithro 500 down to 5 strips"
+      ],
+      "pricing_schemes": [
+        "PTR pricing and margins",
+        "10 plus 1 bonus strip scheme"
+      ],
+      "objections": [],
+      "commitments": [
+        "book 30 strips of Azithro 500 tomorrow"
+      ]
+    },
+    "gold_checklist": {
+      "business_performance": "covered_and_answered",
+      "current_demand": "covered_and_answered",
+      "stock_availability": "covered_and_answered",
+      "competitor_activity": "covered_and_answered",
+      "pricing_concerns": "covered_and_answered",
+      "product_requirements": "covered_and_answered",
+      "promotional_schemes": "covered_and_answered",
+      "product_movement": "covered_and_answered",
+      "objections": "covered_and_answered",
+      "order_replenishment": "covered_and_answered"
+    }
+  }
+]

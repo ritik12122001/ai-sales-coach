@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Zeex AI – System Architecture &amp; Audio Processing Guide</title>
+<style>
+  @page {
+    size: A4;
+    margin: 13mm 14mm 15mm 14mm;
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 8.5px; color: #64748b; }
+    @bottom-left { content: "Zeex AI – Field Sales Coach | Architecture & Audio Processing Guide"; font-size: 8.5px; color: #64748b; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    color: #0f172a;
+    line-height: 1.44;
+    font-size: 9.8pt;
+    margin: 0;
+  }
+  .cover-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 20px 22px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+  .cover-kicker { font-size: 8.5pt; letter-spacing: 0.08em; text-transform: uppercase; color: #93c5fd; font-weight: 700; }
+  .cover-title { font-size: 19pt; font-weight: 800; margin: 4px 0 6px; }
+  .cover-sub { font-size: 9.8pt; color: #dbeafe; margin: 0; }
+
+  .meta-strip {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px;
+  }
+  .meta-box {
+    border: 1px solid #cbd5e1; border-radius: 8px; padding: 7px 9px; background: #f8fafc;
+  }
+  .meta-box .lbl { font-size: 7.5pt; color: #475569; text-transform: uppercase; font-weight: 700; }
+  .meta-box .val { font-size: 9.2pt; font-weight: 700; color: #0f172a; margin-top: 2px; }
+
+  h2 {
+    font-size: 12.2pt; color: #1e3a8a; border-bottom: 2px solid #dbeafe;
+    padding-bottom: 3px; margin: 14px 0 7px; page-break-after: avoid;
+  }
+  h3 { font-size: 10.2pt; color: #0f172a; margin: 10px 0 4px; page-break-after: avoid; }
+  p { margin: 0 0 7px; }
+  ul, ol { margin: 3px 0 8px 18px; padding: 0; }
+  li { margin-bottom: 3px; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; font-size: 8.4pt; font-family: Consolas, monospace; color: #0f172a; }
+
+  .callout {
+    background: #eff6ff; border-left: 4px solid #2563eb;
+    padding: 8px 11px; border-radius: 6px; margin: 8px 0 10px; font-size: 9.2pt;
+    page-break-inside: avoid;
+  }
+  .warn-callout {
+    background: #fffbeb; border-left: 4px solid #d97706;
+    padding: 8px 11px; border-radius: 6px; margin: 8px 0 10px; font-size: 9.2pt;
+    page-break-inside: avoid;
+  }
+
+  table { width: 100%; border-collapse: collapse; margin: 7px 0 11px; font-size: 8.4pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 700; color: #1e293b; }
+
+  .diagram-wrap {
+    border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px; background: #ffffff;
+    margin: 8px 0 12px; page-break-inside: avoid;
+  }
+
+  .stage-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 8px 0 10px;
+  }
+  .stage-card {
+    border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 11px; background: #ffffff;
+    page-break-inside: avoid;
+  }
+  .stage-card.blue { border-top: 3px solid #2563eb; }
+  .stage-card.amber { border-top: 3px solid #d97706; }
+  .stage-card.green { border-top: 3px solid #059669; }
+  .stage-card.purple { border-top: 3px solid #7e22ce; }
+  .stage-title { font-weight: 700; font-size: 9.6pt; color: #0f172a; margin-bottom: 4px; }
+  .stage-file { font-size: 7.8pt; color: #475569; font-family: Consolas, monospace; margin-bottom: 5px; }
+  .pill {
+    display: inline-block; padding: 1px 6px; border-radius: 999px;
+    font-size: 7.5pt; font-weight: 700; background: #e2e8f0; color: #1e293b;
+  }
+  .pill-yes { background: #dcfce7; color: #166534; }
+  .pill-no { background: #f1f5f9; color: #475569; }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="cover-banner">
+  <div class="cover-kicker">System Architecture &amp; Step-by-Step Processing Reference</div>
+  <div class="cover-title">Zeex AI – Field Sales Coach Web Platform</div>
+  <p class="cover-sub">Complete guide from Web UI selection impact through Stage 1–6 Audio Processing, Speaker Attribution, Evidence Grounding, Checklist Evaluation, and Closed-Loop SQLite Tracking</p>
+</div>
+
+<div class="meta-strip">
+  <div class="meta-box"><div class="lbl">Web Frontend</div><div class="val">Vanilla HTML / CSS / JS</div></div>
+  <div class="meta-box"><div class="lbl">Backend API</div><div class="val">FastAPI + Uvicorn</div></div>
+  <div class="meta-box"><div class="lbl">Audio &amp; Speech Stack</div><div class="val">ffmpeg + Silero VAD + Whisper</div></div>
+  <div class="meta-box"><div class="lbl">Persistence Layer</div><div class="val">SQLite (3 Tables)</div></div>
+</div>
+
+<h2>1. End-to-End Architecture Overview</h2>
+<p>
+The application is a local-first, pluggable Speech AI &amp; Conversation Intelligence web platform served via <code>sales-coach serve</code> (<code>src/sales_coach/cli.py</code>). A single-page dashboard (<code>index.html</code>, <code>app.js</code>, <code>styles.css</code>) communicates over REST with a FastAPI backend (<code>src/sales_coach/api/main.py</code>), which orchestrates a 6-stage pipeline (<code>SalesCoachPipeline</code> in <code>src/sales_coach/pipeline.py</code>) and persists visit history in SQLite (<code>data/sales_coach.db</code>).
+</p>
+
+<div class="diagram-wrap">
+  <svg viewBox="0 0 960 390" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+    <defs>
+      <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 Z" fill="#334155"/>
+      </marker>
+    </defs>
+
+    <!-- Top Layer: Browser UI & FastAPI -->
+    <rect x="15" y="12" width="275" height="78" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+    <text x="152" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Web Browser UI (Static SPA)</text>
+    <text x="152" y="49" text-anchor="middle" font-size="9.2" fill="#334155">Tab 1: Vertical Step-by-Step Pipeline</text>
+    <text x="152" y="63" text-anchor="middle" font-size="9.2" fill="#334155">Tab 2: Closed-Loop &amp; Supervisor Alerts</text>
+    <text x="152" y="77" text-anchor="middle" font-size="9.2" fill="#334155">Tab 3: Evaluation Benchmarks &amp; Cost Scaling</text>
+
+    <line x1="290" y1="51" x2="335" y2="51" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <rect x="338" y="12" width="285" height="78" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="480" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">FastAPI Server (api/main.py)</text>
+    <text x="480" y="49" text-anchor="middle" font-size="9.2" fill="#334155">POST /api/analyze &amp; /api/analyze/stream</text>
+    <text x="480" y="63" text-anchor="middle" font-size="9.2" fill="#334155">GET /api/health, /api/checklists</text>
+    <text x="480" y="77" text-anchor="middle" font-size="9.2" fill="#334155">GET /api/visits, /api/supervisor/{rep_id}, /api/benchmarks</text>
+
+    <line x1="623" y1="51" x2="668" y2="51" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <rect x="671" y="12" width="274" height="78" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+    <text x="808" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Configs &amp; Local Storage</text>
+    <text x="808" y="49" text-anchor="middle" font-size="9.2" fill="#334155">configs/checklist_pharma.yaml &amp; fmcg.yaml</text>
+    <text x="808" y="63" text-anchor="middle" font-size="9.2" fill="#334155">configs/pricing_models.yaml | data/sample_audio/</text>
+    <text x="808" y="77" text-anchor="middle" font-size="9.2" fill="#334155">reports/benchmark_results.json | data/sales_coach.db</text>
+
+    <!-- Connector to Pipeline Row 1 -->
+    <path d="M480,90 L480,115 L110,115 L110,130" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <!-- Pipeline Row 1: Stage 1a - 1d -->
+    <rect x="15" y="133" width="212" height="92" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="121" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Stage 1a: AudioPreprocessor</text>
+    <text x="121" y="168" text-anchor="middle" font-size="9" fill="#334155">Validate extension, size &amp; duration</text>
+    <text x="121" y="182" text-anchor="middle" font-size="9" fill="#334155">ffmpeg -> 16kHz mono PCM WAV</text>
+    <text x="121" y="196" text-anchor="middle" font-size="9" fill="#334155">HP 80Hz, LP 7.6kHz, loudnorm</text>
+    <text x="121" y="210" text-anchor="middle" font-size="9" fill="#334155">SNR (dB), RMS, Peak &amp; Clipping</text>
+
+    <line x1="227" y1="179" x2="252" y2="179" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <rect x="255" y="133" width="205" height="92" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="357" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Stage 1b: Silero VAD</text>
+    <text x="357" y="168" text-anchor="middle" font-size="9" fill="#334155">ONNX speech boundary detector</text>
+    <text x="357" y="182" text-anchor="middle" font-size="9" fill="#334155">Energy adaptive fallback</text>
+    <text x="357" y="196" text-anchor="middle" font-size="9" fill="#334155">Measures speech_ratio &amp;</text>
+    <text x="357" y="210" text-anchor="middle" font-size="9" fill="#334155">silence_ratio + VAD span count</text>
+
+    <line x1="460" y1="179" x2="485" y2="179" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <rect x="488" y="133" width="222" height="92" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="599" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Stage 1c: Pluggable ASR</text>
+    <text x="599" y="168" text-anchor="middle" font-size="9" fill="#334155">Faster-Whisper INT8 (Default)</text>
+    <text x="599" y="182" text-anchor="middle" font-size="9" fill="#334155">or Gemini 2.5 / Sarvam AI</text>
+    <text x="599" y="196" text-anchor="middle" font-size="9" fill="#334155">Word timestamps + loop guard</text>
+    <text x="599" y="210" text-anchor="middle" font-size="9" fill="#334155">[unclear] gating on low SNR/prob</text>
+
+    <line x1="710" y1="179" x2="735" y2="179" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <rect x="738" y="133" width="207" height="92" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="841" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Stage 1d: Diarization</text>
+    <text x="841" y="168" text-anchor="middle" font-size="9" fill="#334155">Pitch (f0) + Spectral features</text>
+    <text x="841" y="182" text-anchor="middle" font-size="9" fill="#334155">2-Cluster voice grouping</text>
+    <text x="841" y="196" text-anchor="middle" font-size="9" fill="#334155">Rep vs Retailer cue scoring</text>
+    <text x="841" y="210" text-anchor="middle" font-size="9" fill="#334155">(Skipped if Gemini ASR used)</text>
+
+    <!-- Connector down to Pipeline Row 2 -->
+    <path d="M841,225 L841,252 L121,252 L121,270" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <!-- Pipeline Row 2: Stages 2-6 -->
+    <rect x="15" y="273" width="212" height="96" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+    <text x="121" y="292" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Stage 3: Intel + Grounding</text>
+    <text x="121" y="308" text-anchor="middle" font-size="9" fill="#334155">Q&amp;A, Brands, Competitors, Stock</text>
+    <text x="121" y="322" text-anchor="middle" font-size="9" fill="#334155">Pricing, Objections, Commitments</text>
+    <text x="121" y="336" text-anchor="middle" font-size="9" fill="#334155">EvidenceGrounder: verbatim or</text>
+    <text x="121" y="350" text-anchor="middle" font-size="9" fill="#334155">RapidFuzz (&ge;0.72) verification</text>
+
+    <line x1="227" y1="321" x2="252" y2="321" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <rect x="255" y="273" width="212" height="96" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+    <text x="361" y="292" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Stages 2 &amp; 4: Checklist Engine</text>
+    <text x="361" y="308" text-anchor="middle" font-size="9" fill="#334155">10 YAML items (Pharma / FMCG)</text>
+    <text x="361" y="322" text-anchor="middle" font-size="9" fill="#334155">4-class status classification</text>
+    <text x="361" y="336" text-anchor="middle" font-size="9" fill="#334155">Weighted Visit Score %</text>
+    <text x="361" y="350" text-anchor="middle" font-size="9" fill="#334155">High-priority gap detection</text>
+
+    <line x1="467" y1="321" x2="492" y2="321" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <rect x="495" y="273" width="212" height="96" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="601" y="292" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">Stage 5: AI Coaching</text>
+    <text x="601" y="308" text-anchor="middle" font-size="9" fill="#334155">Ranks high-priority gaps first</text>
+    <text x="601" y="322" text-anchor="middle" font-size="9" fill="#334155">Injects SKU &amp; objection context</text>
+    <text x="601" y="336" text-anchor="middle" font-size="9" fill="#334155">Generates ready field scripts</text>
+    <text x="601" y="350" text-anchor="middle" font-size="9" fill="#334155">Attaches timestamp evidence chips</text>
+
+    <line x1="707" y1="321" x2="732" y2="321" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <rect x="735" y="273" width="210" height="96" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="1.5"/>
+    <text x="840" y="292" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6b21a8">Stage 6: Closed-Loop DB</text>
+    <text x="840" y="308" text-anchor="middle" font-size="9" fill="#334155">Keyed by rep_id in SQLite</text>
+    <text x="840" y="322" text-anchor="middle" font-size="9" fill="#334155">Checks prior coaching adoption</text>
+    <text x="840" y="336" text-anchor="middle" font-size="9" fill="#334155">Detects consecutive gaps</text>
+    <text x="840" y="350" text-anchor="middle" font-size="9" fill="#334155">Raises WARNING / CRITICAL alerts</text>
+  </svg>
+</div>
+
+<div class="page-break"></div>
+
+<h2>2. Impact of Each UI Selection (Before Clicking Analyze)</h2>
+<p>
+When a user configures the top control bar on the website, not every field changes the audio waveform processing. Understanding which inputs affect <strong>Stage 1 audio processing</strong> versus <strong>Stages 2–6 evaluation &amp; persistence</strong> clarifies how the system behaves:
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:19%;">Website Input</th>
+      <th style="width:12%;">Affects Audio DSP / ASR?</th>
+      <th style="width:12%;">Affects Downstream / DB?</th>
+      <th>Exact Behavior in Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Upload Audio</strong><br/>(<code>#audioUpload</code>)</td>
+      <td><span class="pill pill-yes">YES</span></td>
+      <td><span class="pill pill-yes">YES</span></td>
+      <td>Uploaded bytes are written to a temporary file on the server for processing (deleted immediately after analysis) and played in-browser via <code>URL.createObjectURL()</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Store / Pharmacy Name</strong><br/>(<code>#storeName</code>)</td>
+      <td><span class="pill pill-no">NO</span></td>
+      <td><span class="pill pill-yes">YES</span></td>
+      <td>Does <strong>not</strong> alter <code>ffmpeg</code>, VAD, Whisper ASR, or speaker clustering. Passed to Stage 6 and stored in SQLite (<code>visits.store_name</code>), shown in the Executive Summary banner, JSON output, and Supervisor Visit Trajectory table.</td>
+    </tr>
+    <tr>
+      <td><strong>Rep ID &amp; Rep Name</strong><br/>(<code>#repId</code>, <code>#repName</code>)</td>
+      <td><span class="pill pill-no">NO</span></td>
+      <td><span class="pill pill-yes">YES</span></td>
+      <td>Does <strong>not</strong> alter audio processing. Drives Stage 6 closed-loop tracking in SQLite: loads prior visits and open coaching actions for that <code>rep_id</code>, seeds <code>SIM-*</code> baseline history if empty, checks follow-up adoption, and triggers rep-level supervisor alerts.</td>
+    </tr>
+    <tr>
+      <td><strong>Language</strong><br/>(<code>#languageSelect</code>)</td>
+      <td><span class="pill pill-yes">YES</span></td>
+      <td><span class="pill">INDIRECT</span></td>
+      <td>Passed directly to the ASR provider. <code>auto</code> lets ASR detect language; explicit codes (<code>en</code>, <code>hi</code>, <code>ta</code>, <code>te</code>, <code>mr</code>, <code>gu</code>, <code>bn</code>) force language decoding. In <code>FasterWhisperProvider</code>, <code>auto</code>/<code>en</code> enables the pharma domain <code>initial_prompt</code>, while non-English relaxes word-probability thresholds.</td>
+    </tr>
+    <tr>
+      <td><strong>Sales Checklist</strong><br/>(<code>#checklistSelect</code>)</td>
+      <td><span class="pill pill-no">NO</span></td>
+      <td><span class="pill pill-yes">YES</span></td>
+      <td>Selects <code>configs/checklist_pharma.yaml</code> or <code>configs/checklist_fmcg.yaml</code>. Controls Stage 2 &amp; 4 scoring weights, expected keywords, completion criteria, high-priority gap detection, and Stage 5 coaching scripts.</td>
+    </tr>
+    <tr>
+      <td><strong>ASR Engine</strong><br/>(<code>#asrSelect</code>)</td>
+      <td><span class="pill pill-yes">YES</span></td>
+      <td><span class="pill">COST / TIMING</span></td>
+      <td>Selects <code>faster_whisper</code> (local CPU INT8 + Stage 1d diarizer), <code>gemini</code> (Gemini 2.5 Flash native audio + integrated speaker tags), or <code>sarvam</code> (Sarvam AI <code>saarika:v2.5</code> on &le;25s VAD chunks + Stage 1d diarizer). Also updates Stage Timing &amp; Cost calculations.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h2>3. Step-by-Step Audio &amp; Intelligence Processing Pipeline</h2>
+<p>
+Clicking <strong>Run End-to-End Analysis</strong> sends a <code>POST /api/analyze/stream</code> NDJSON request (with <code>POST /api/analyze</code> also available for single-shot API/mobile callers). The UI arranges all stages vertically (Steps 0–7) so each stage displays its functionality before execution, updates live during processing, and expands sequentially with outputs upon completion:
+</p>
+
+<div class="stage-grid">
+  <div class="stage-card blue">
+    <div class="stage-title">Stage 1a — Validation, Transcoding &amp; Diagnostics</div>
+    <div class="stage-file">src/sales_coach/audio/preprocessor.py :: AudioPreprocessor</div>
+    <ul>
+      <li><strong>Validation:</strong> Verifies file existence, size &ge; <code>1024 B</code>, and supported extension (<code>.wav</code>, <code>.m4a</code>, <code>.mp3</code>, <code>.ogg</code>, <code>.flac</code>, <code>.webm</code>, <code>.aac</code>, <code>.mp4</code>).</li>
+      <li><strong>Standardization:</strong> Runs <code>ffmpeg</code> to produce <code>16 kHz</code>, 1-channel (mono), 16-bit PCM WAV with audio filters: <code>highpass=f=80</code>, <code>lowpass=f=7600</code>, and EBU R128 <code>loudnorm=I=-18:TP=-1.5:LRA=11</code> (falls back to unfiltered 16 kHz mono PCM if filters fail).</li>
+      <li><strong>Duration Guard:</strong> Requires <code>0.5s &le; duration &le; 3600s</code>.</li>
+      <li><strong>Signal Metrics (30 ms frames):</strong> Computes Peak dBFS, RMS dBFS, Clipping Ratio (<code>|x| &ge; 0.985</code>), and Estimated SNR dB (90th percentile speech RMS vs. 15th percentile noise floor).</li>
+      <li><strong>Quality Warnings:</strong> Flags <code>SNR &lt; 8.0 dB</code>, clipping <code>&gt; 0.5%</code>, <code>RMS &lt; -42.0 dBFS</code>, or <code>duration &lt; 5.0s</code>.</li>
+    </ul>
+  </div>
+
+  <div class="stage-card blue">
+    <div class="stage-title">Stage 1b — Voice Activity Detection (VAD)</div>
+    <div class="stage-file">src/sales_coach/audio/vad.py :: VoiceActivityDetector</div>
+    <ul>
+      <li><strong>Primary Engine:</strong> Runs <strong>Silero VAD (ONNX)</strong> via <code>faster_whisper.vad.get_speech_timestamps</code> with <code>threshold=0.45</code>, <code>min_speech_duration_ms=200</code>, <code>min_silence_duration_ms=350</code>, and <code>speech_pad_ms=120</code>.</li>
+      <li><strong>Fallback Engine:</strong> If Silero VAD is unavailable or errors, uses <code>_detect_energy_adaptive()</code> over 30 ms RMS frames with noise-floor percentile thresholding and hangover pause smoothing.</li>
+      <li><strong>Outputs:</strong> List of active <code>SpeechSpan(start_s, end_s)</code> regions, <code>speech_ratio</code>, <code>silence_ratio</code>, and <code>vad_segment_count</code> (shown on the UI Telemetry Strip).</li>
+    </ul>
+  </div>
+
+  <div class="stage-card amber">
+    <div class="stage-title">Stage 1c — Speech-to-Text &amp; [unclear] Gating</div>
+    <div class="stage-file">src/sales_coach/asr/ :: FasterWhisper / Gemini / Sarvam</div>
+    <ul>
+      <li><strong>Faster-Whisper INT8 (Default):</strong> Uses <code>whisper-base</code> (<code>int8</code>, CPU, <code>beam_size=5</code>, <code>vad_filter=True</code>, <code>word_timestamps=True</code>, <code>condition_on_previous_text=False</code>).</li>
+      <li><strong>Anti-Hallucination Rules:</strong> Drops silent noise (<code>no_speech_prob &gt; 0.65</code> &amp; <code>avg_logprob &lt; -0.9</code>); detects repetition loops (<code>_is_repetition_loop()</code>) and collapses consecutive identical short phrases.</li>
+      <li><strong>Confidence Gating:</strong> Marks degraded/crosstalk turns <code>overlapping_or_unclear</code> (<code>[unclear speech / overlapping audio]</code>) and noisy low-prob words as <code>[unclear]</code> (<code>low_confidence</code>) instead of fabricating text.</li>
+      <li><strong>Cloud Adapters:</strong> <code>GeminiAudioASRProvider</code> sends WAV bytes for single-pass JSON transcription + speaker labels; <code>SarvamASRProvider</code> groups VAD spans into <code>&le;25s</code> WAV chunks for <code>saarika:v2.5</code>.</li>
+    </ul>
+  </div>
+
+  <div class="stage-card amber">
+    <div class="stage-title">Stage 1d — Acoustic Speaker Attribution</div>
+    <div class="stage-file">src/sales_coach/audio/diarization.py :: AcousticSpeakerAttributor</div>
+    <ul>
+      <li><strong>Skipped for Gemini:</strong> Runs for <code>faster_whisper</code> and <code>sarvam</code> outputs. Segments marked <code>overlapping_or_unclear</code> stay <code>Uncertain</code> (<code>low</code> confidence).</li>
+      <li><strong>Acoustic Feature Vector (&ge; 0.8s segments):</strong> Extracts fundamental pitch (<code>f0</code> via autocorrelation in <code>75–320 Hz</code>, weighted <code>1.6&times;</code>), spectral centroid, and low/mid/high band energies (<code>90–450</code>, <code>450–2000</code>, <code>2000–5500 Hz</code>).</li>
+      <li><strong>2-Cluster Pitch Clustering:</strong> Splits segments along median <code>f0</code> and iterates k-means centroids. Accepted when <code>acoustic_separation &ge; 1.15</code> and <code>min_frac &ge; 0.2</code>.</li>
+      <li><strong>Role Mapping &amp; Continuity:</strong> Maps clusters to <code>Sales Rep</code> vs. <code>Retailer</code> using first-turn prior, questions (<code>?</code>), and lexical cues (<code>REP_OPENING_CUES</code> vs. <code>RETAILER_CUES</code>). Splits with gap <code>&lt; 0.22s</code> preserve the previous speaker.</li>
+    </ul>
+  </div>
+
+  <div class="stage-card green">
+    <div class="stage-title">Stage 3 — Conversation Intelligence &amp; Grounding</div>
+    <div class="stage-file">src/sales_coach/intelligence/extractor.py &amp; grounding.py</div>
+    <ul>
+      <li><strong>Structured Extraction:</strong> Extracts Q&amp;A pairs, own/general products (normalizing phonetic ASR errors like <code>"sipla"</code> &rarr; <code>"Cipla"</code> via <code>CANONICAL_ENTITY_ALIASES</code>), competitor mentions, stock levels, pricing/schemes, retailer objections (resolved vs. unresolved), commitments, and follow-ups.</li>
+      <li><strong>Provider Modes:</strong> Uses Gemini 2.5 Flash or OpenAI-compatible LLM when configured, or falls back to the local hybrid semantic-rule extractor with zero API dependency.</li>
+      <li><strong>EvidenceGrounder Invariant:</strong> Verifies every extracted quote against transcript segments using normalized exact substring matching (<code>verified_verbatim</code>) or RapidFuzz partial/token-set matching <code>&ge; 0.72</code> (<code>verified_fuzzy</code>); unverified items become <code>inferred_review_required</code>.</li>
+    </ul>
+  </div>
+
+  <div class="stage-card green">
+    <div class="stage-title">Stages 2, 4 &amp; 5 — Checklist Scoring &amp; AI Coaching</div>
+    <div class="stage-file">src/sales_coach/intelligence/checklist_engine.py &amp; coach.py</div>
+    <ul>
+      <li><strong>4-Class Checklist Scoring:</strong> Evaluates 10 YAML items into <code>covered_and_answered</code> (<code>1.0</code>), <code>discussed_but_incomplete</code> (<code>0.5</code>), <code>missed_not_covered</code> (<code>0.0</code>), or <code>not_applicable_or_insufficient_evidence</code> (<code>null</code>, excluded from denominator if audio <code>&lt; 8.0s</code>, <code>&lt; 2</code> intelligible segments, or <code>&gt; 65%</code> unclear).</li>
+      <li><strong>Weighted Visit Score:</strong> Computes weighted percentage across applicable items and lists high-priority gaps.</li>
+      <li><strong>Evidence-Anchored Coaching:</strong> Sorts gaps by priority/weight, injects transcript-specific context (e.g., exact out-of-stock SKUs or unresolved objections), generates ready-to-use field scripts, and attaches clickable <code>EvidenceAnchor</code> chips.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="stage-card purple" style="margin-bottom: 12px;">
+  <div class="stage-title">Stage 6 — SQLite Persistence, Follow-Up Verification &amp; Supervisor Alerts</div>
+  <div class="stage-file">src/sales_coach/supervisor/store.py &amp; tracker.py :: VisitStore &amp; ClosedLoopTracker</div>
+  <ul>
+    <li><strong>3-Table SQLite Schema (<code>data/sales_coach.db</code>):</strong> <code>visits</code> (visit metadata, score, full JSON), <code>checklist_findings</code> (per-item status history), and <code>coaching_actions</code> (open/verified recommendations).</li>
+    <li><strong>Simulated Baseline Seed:</strong> For new <code>rep_id</code>s, <code>ensure_simulated_baseline()</code> seeds 2 historical records (<code>SIM-&lt;rep_id&gt;-001</code>, <code>SIM-&lt;rep_id&gt;-002</code>) explicitly tagged <code>is_simulated=True</code> so closed-loop checks work out-of-the-box.</li>
+    <li><strong>Adoption &amp; Escalation:</strong> Compares prior open recommendations against the current visit (<code>implemented</code> / <code>not_implemented</code> / <code>unknown</code>) and triggers <code>WARNING</code> (2 consecutive high-priority misses or adoption &lt; 50%) or <code>CRITICAL</code> (&ge; 3 consecutive high-priority misses) supervisor alerts.</li>
+  </ul>
+</div>
+
+<h2>4. Mapping Website UI Components to Backend Outputs</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width:24%;">UI Component (Website)</th>
+      <th style="width:24%;">JSON / API Source</th>
+      <th>How It Works &amp; User Interaction</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Engine Status Badge</strong> (Header)</td>
+      <td><code>GET /api/health</code></td>
+      <td>Displays active Whisper model/compute type (<code>base (int8)</code>) and intelligence engine (<code>gemini-2.5-flash</code>, <code>openai-compatible</code>, or <code>local_hybrid_semantic_rule</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>Audio Player &amp; Telemetry Strip</strong></td>
+      <td><code>audio_playback_url</code>, <code>transcript.audio_diagnostics</code>, <code>telemetry</code></td>
+      <td>Plays the uploaded audio blob via <code>URL.createObjectURL()</code>; shows format, duration, estimated SNR (dB), speech %, VAD span count, ASR latency, and ASR Real-Time Factor (RTF).</td>
+    </tr>
+    <tr>
+      <td><strong>5 KPI Summary Cards</strong></td>
+      <td><code>checklist</code>, <code>telemetry</code>, <code>intelligence</code></td>
+      <td>Displays Visit Quality Score %, Checklist Coverage (<code>covered / applicable</code>), High-Priority Gaps count, E2E Latency &amp; RTF, and Evidence Grounding % (<code>verified / total claims</code>).</td>
+    </tr>
+    <tr>
+      <td><strong>Timestamped Transcript Panel</strong></td>
+      <td><code>transcript.segments[]</code></td>
+      <td>Lists segments with speaker pill, speaker confidence, segment SNR, and unclear badges. Clicking any segment calls <code>jumpToSegment(id, start)</code> to seek and play the audio at that timestamp.</td>
+    </tr>
+    <tr>
+      <td><strong>Checklist &amp; Gaps + AI Coaching</strong></td>
+      <td><code>checklist.items[]</code>, <code>coaching.recommendations[]</code></td>
+      <td>Renders 4-class status pills, gap explanations, and clickable <strong>evidence chips</strong> (<code>[SEG-XXX MM:SS-MM:SS]</code>) that sync and jump audio playback directly to the quoted turn.</td>
+    </tr>
+    <tr>
+      <td><strong>Conversation Intel &amp; Timing/Cost</strong></td>
+      <td><code>intelligence</code>, <code>telemetry</code>, <code>cost</code></td>
+      <td>Displays extracted entity tables (Brands, Competitors, Stock, Pricing, Objections, Commitments), per-stage runtime seconds (1a–6), and 1k / 10k audio-hour cost projections.</td>
+    </tr>
+    <tr>
+      <td><strong>Closed-Loop &amp; Supervisor Tab</strong></td>
+      <td><code>GET /api/supervisor/{rep_id}</code></td>
+      <td>Shows supervisor escalation alerts, adoption rate %, follow-up verification table, and chronological visit trajectory (explicitly separating <code>SIMULATED</code> vs. <code>LIVE POC</code> visits).</td>
+    </tr>
+    <tr>
+      <td><strong>Evaluation &amp; Cost Scaling Tab</strong></td>
+      <td><code>GET /api/benchmarks</code></td>
+      <td>Loads measured corpus metrics (WER, CER, Entity P/R/F1, Checklist Acc/Macro-F1, Grounding Rate, P95 latency) from <code>reports/benchmark_results.json</code> and scaling tiers from <code>pricing_models.yaml</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <strong>Related Reference:</strong> For measured POC evaluation numbers (5-clip benchmark WER/CER, confusion matrix, and production architecture tier trade-offs), see the companion report generated by <code>scripts/build_architecture_pdf.py</code> at <code>docs/Technical_Architecture_Document.pdf</code>.
+</div>
+
+</body>
+</html>

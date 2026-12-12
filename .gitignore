@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+src/*.egg-info/
+*.db
+*.sqlite
+.env
+models/
+.pytest_cache/
+.playwright-artifacts/
+data/sample_audio/*.wav
+data/sample_audio/*.m4a
+data/sample_audio/*.mp3
+!data/sample_audio/.gitkeep
+SAMPLE AUDIO/
+demo/
+android-app/
+*.apk
+*.apk.idsig
+*.mp4
+*.webm

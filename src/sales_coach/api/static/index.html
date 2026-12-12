@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observe &amp; Report</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="pipeline-flow">
+      <!-- STEP 1: OBSERVE -->
+      <section id="step-1" class="step-row step-active">
+        <div class="step-rail">
+          <div class="step-node">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="card step-card">
+          <div class="step-header">
+            <h2>OBSERVE</h2>
+            <span id="stepStatus-1" class="pill pill-info">Ready</span>
+          </div>
+
+          <div class="input-options-grid">
+            <!-- Option 1: Real-Time Recording -->
+            <div class="input-option-card">
+              <div class="option-title">Record (Real-Time)</div>
+              <div class="record-controls">
+                <button type="button" id="recordBtn" class="btn-record">Start Recording</button>
+                <span id="recTimer" class="rec-timer">00:00</span>
+              </div>
+              <div id="micMeter" class="mic-meter hidden">
+                <div id="micMeterFill" class="mic-meter-fill"></div>
+              </div>
+              <div id="recHint" class="field-hint"></div>
+            </div>
+
+            <!-- Option 2: Upload Recording -->
+            <div class="input-option-card">
+              <label for="audioUpload" class="option-title">Upload Recording</label>
+              <input type="file" id="audioUpload" accept=".wav,.m4a,.mp3,.ogg,.flac,.webm" />
+              <div id="selectedFileHint" class="field-hint"></div>
+            </div>
+          </div>
+
+          <div class="control-actions">
+            <select id="languageSelect" aria-label="Language">
+              <option value="auto">Auto-Detect</option>
+              <option value="en">English</option>
+              <option value="hi">Hindi / Hinglish</option>
+              <option value="ta">Tamil</option>
+              <option value="te">Telugu</option>
+              <option value="mr">Marathi</option>
+              <option value="gu">Gujarati</option>
+              <option value="bn">Bengali</option>
+            </select>
+            <button type="button" id="analyzeBtn" class="btn-primary">Analyze</button>
+            <button type="button" id="resetBtn" class="btn-ghost">Clear</button>
+            <span id="statusMsg" class="status-msg"></span>
+          </div>
+
+          <div id="audioPlayerWrap" class="audio-player-wrap hidden">
+            <audio id="audioPlayer" controls></audio>
+          </div>
+
+          <div id="transcriptWrap" class="subsection hidden">
+            <div class="inline-meta-bar">
+              <strong class="section-label">Audio Text</strong>
+              <span id="langTag" class="pill pill-info">--</span>
+            </div>
+            <div id="transcriptList" class="transcript-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: REPORT -->
+      <section id="step-2" class="step-row step-pending step-last">
+        <div class="step-rail">
+          <div class="step-node">2</div>
+        </div>
+        <div class="card step-card">
+          <div class="step-header">
+            <h2>REPORT</h2>
+            <span id="stepStatus-2" class="pill pill-neutral">Pending</span>
+          </div>
+
+          <div id="reportPlaceholder" class="empty-note">
+            Record or upload audio in Observe and click Analyze.
+          </div>
+
+          <div id="reportPanel" class="hidden">
+            <div class="report-top-grid">
+              <div class="report-counts-card">
+                <div class="metric-row">
+                  <span>Questions Answered</span>
+                  <strong id="answeredRatioText">-- / --</strong>
+                </div>
+                <div class="progress-track">
+                  <div id="answeredProgressFill" class="progress-fill" style="width:0%;"></div>
+                </div>
+                <div class="metric-row" style="margin-top:10px;">
+                  <span>Questions Missed</span>
+                  <strong id="missedRatioText" style="color:var(--red);">-- / --</strong>
+                </div>
+                <div id="incompleteRow" class="metric-row hidden" style="margin-top:6px;">
+                  <span>Incomplete</span>
+                  <strong id="incompleteRatioText" style="color:var(--amber);">0 / --</strong>
+                </div>
+              </div>
+
+              <div class="gauge-card">
+                <div class="gauge-label">Conversation Quality</div>
+                <svg viewBox="0 0 180 112" class="quality-gauge" aria-label="Conversation Quality Gauge">
+                  <path d="M 20 92 A 70 70 0 0 1 160 92" fill="none" stroke="#e2e8f0" stroke-width="14" stroke-linecap="round" />
+                  <path id="gaugeArc" d="M 20 92 A 70 70 0 0 1 160 92" fill="none" stroke="#10b981" stroke-width="14" stroke-linecap="round" stroke-dasharray="219.91" stroke-dashoffset="219.91" />
+                  <text id="gaugeText" x="90" y="84" text-anchor="middle" font-size="26" font-weight="800" fill="#0f172a">--%</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Instant 30-Second Feedback -->
+            <div class="feedback-ready-card">
+              <div id="feedbackReadyHead" class="feedback-ready-head">Feedback Ready</div>
+              <div class="feedback-callouts">
+                <div class="fb-box fb-missed">
+                  <div class="fb-box-title">Missed Questions</div>
+                  <ul id="fbMissedList" class="fb-list"></ul>
+                </div>
+                <div class="fb-box fb-question">
+                  <div class="fb-box-title">Recommended Next Question</div>
+                  <div id="fbNextQuestion" class="fb-quote"></div>
+                </div>
+                <div class="fb-box fb-action">
+                  <div class="fb-box-title">Suggested Action</div>
+                  <div id="fbSuggestedAction" class="fb-text"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pre-Decided Questions Breakdown -->
+            <div class="questions-card">
+              <div class="questions-head">
+                <span id="questionsHeadTitle">Questions Breakdown</span>
+                <span id="questionsCountPill" class="pill pill-info">--</span>
+              </div>
+              <div id="questionsReportList" class="questions-list"></div>
+            </div>
+
+            <details id="jsonDetails" class="json-details">
+              <summary>Export JSON Report</summary>
+              <div class="json-toolbar">
+                <button type="button" id="downloadJsonBtn" class="btn-secondary">Download JSON</button>
+              </div>
+              <pre id="rawJsonPre" class="json-pre"></pre>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+template_id: fmcg_retail_visit_v1
+template_name: FMCG Kirana & General Trade Visit
+domain: FMCG General Trade
+description: >
+  Alternative 10-activity checklist demonstrating multi-domain configurability
+  for FMCG retail store audits.
+
+scoring:
+  covered_and_answered: 1.0
+  discussed_but_incomplete: 0.5
+  missed_not_covered: 0.0
+  not_applicable_or_insufficient_evidence: null
+
+items:
+  - id: business_performance
+    name: Store Footfall & Offtake
+    priority: high
+    weight: 1.2
+    description: Check overall store footfall and weekly revenue trend.
+    completion_criteria: Rep asks and retailer shares store sales trend.
+    expected_keywords: [footfall, sales, business, weekend, customers, revenue]
+    suggested_question: "How has consumer footfall and weekly offtake been across categories?"
+
+  - id: current_demand
+    name: Seasonal & Category Demand
+    priority: high
+    weight: 1.2
+    description: Identify seasonal spikes and top consumer demand categories.
+    completion_criteria: Specific rising categories or pack sizes confirmed.
+    expected_keywords: [demand, beverage, snack, summer, festive, sachet, family pack]
+    suggested_question: "Which pack sizes or categories are consumers picking up most frequently this week?"
+
+  - id: stock_availability
+    name: Shelf & Backroom Stock Check
+    priority: high
+    weight: 1.3
+    description: Verify shelf availability and backroom reserve stock.
+    completion_criteria: Stockout or low-stock SKUs confirmed.
+    expected_keywords: [stock, shelf, backroom, empty, out of stock, cases, cartons]
+    suggested_question: "Are any fast-moving variants out of stock on the shelf or in the backroom?"
+
+  - id: competitor_activity
+    name: Competitor Visibility & Offers
+    priority: high
+    weight: 1.3
+    description: Assess competitor display share, schemes, and consumer switches.
+    completion_criteria: Specific competitor brand and activity noted.
+    expected_keywords: [competitor, rival, other brand, scheme, margin, display]
+    suggested_question: "What competing brands are running consumer or retailer offers in your store?"
+
+  - id: pricing_concerns
+    name: Price Point & Retailer Margin
+    priority: medium
+    weight: 1.0
+    description: Check retailer margin feedback across core price points.
+    completion_criteria: Margin or price sensitivity confirmed.
+    expected_keywords: [price, margin, mrp, wholesale, rate, profit]
+    suggested_question: "Are our wholesale margins working well for your core ₹10 and ₹50 price points?"
+
+  - id: product_requirements
+    name: New SKU & Variant Gaps
+    priority: medium
+    weight: 1.0
+    description: Capture customer requests for unlisted SKUs or pack formats.
+    completion_criteria: Specific requested SKU or confirmation of none.
+    expected_keywords: [new, variant, flavor, pack, requirement, asking]
+    suggested_question: "Have shoppers asked for any flavors or pack sizes you don't currently stock?"
+
+  - id: promotional_schemes
+    name: Trade Schemes & Display Contest
+    priority: medium
+    weight: 1.0
+    description: Pitch active quantity slabs, combo deals, or visibility payouts.
+    completion_criteria: Scheme mechanics communicated and retailer response recorded.
+    expected_keywords: [scheme, offer, free, display, slab, combo, discount]
+    suggested_question: "Would you like to enroll in this month's counter-display visibility incentive?"
+
+  - id: product_movement
+    name: Rotation & Near-Expiry Audit
+    priority: medium
+    weight: 1.0
+    description: Audit FIFO shelf rotation and slow-moving inventory.
+    completion_criteria: Rotation speed or damaged/near-expiry stock checked.
+    expected_keywords: [movement, slow, fast, expiry, damaged, rotation]
+    suggested_question: "Are all existing batches rotating cleanly without near-expiry buildup?"
+
+  - id: objections
+    name: Retailer Objections & Credit
+    priority: high
+    weight: 1.2
+    description: Address supply delays, credit limits, or damage claims.
+    completion_criteria: Objections surfaced and resolved with concrete terms.
+    expected_keywords: [objection, credit, damage, replacement, delivery, delay, issue]
+    suggested_question: "Are any pending damage claims or delivery delays holding back your restock?"
+
+  - id: order_replenishment
+    name: Order Booking & Delivery Slot
+    priority: high
+    weight: 1.3
+    description: Secure replenishment order quantities and delivery commitment.
+    completion_criteria: Confirmed order cases or concrete callback date.
+    expected_keywords: [order, cartons, cases, book, deliver, dispatch, tomorrow]
+    suggested_question: "Can we lock in your replenishment order now for Thursday's route delivery?"

@@ -1,0 +1,241 @@
+template_id: pharma_field_visit_v1
+template_name: Pharmaceutical Pharmacy Field Visit
+domain: Pharma Retail / Chemist
+description: >
+  Standard 10-activity field sales checklist for Medical Representatives (MRs)
+  visiting retail pharmacies and chemists.
+
+scoring:
+  covered_and_answered: 1.0
+  discussed_but_incomplete: 0.5
+  missed_not_covered: 0.0
+  not_applicable_or_insufficient_evidence: null  # Excluded from denominator
+
+items:
+  - id: business_performance
+    name: Business Performance Check
+    priority: high
+    weight: 1.2
+    description: Rep checks overall store footfall, monthly sales trend, or business health.
+    completion_criteria: Both rep inquiry (or store volunteer) AND retailer quantitative/qualitative status response.
+    expected_keywords:
+      - business
+      - sales
+      - footfall
+      - prescription
+      - prescriptions
+      - monthly
+      - patients
+      - billing
+      - customer flow
+      - dhando
+      - dhanda
+      - bikri
+    suggested_question: "How has overall prescription flow and monthly billing been over the last two weeks?"
+
+  - id: current_demand
+    name: Current Demand Assessment
+    priority: high
+    weight: 1.2
+    description: Rep assesses which therapeutic categories, molecules, or SKUs currently have high demand.
+    completion_criteria: Specific category/SKU demand identified along with retailer confirmation of demand driver.
+    expected_keywords:
+      - demand
+      - moving fast
+      - fast moving
+      - respiratory demand
+      - cough syrup demand
+      - picking up
+      - fever
+      - antibiotic
+      - cardiac
+      - diabetic
+      - therapeutic
+      - maang
+      - chal raha
+    suggested_question: "Which therapeutic categories or products are seeing the strongest patient demand right now?"
+
+  - id: stock_availability
+    name: Stock Availability Audit
+    priority: high
+    weight: 1.3
+    description: Rep verifies current on-hand inventory, stockouts, or reorder buffer levels for key SKUs.
+    completion_criteria: Specific SKU stock count, days of cover, or stockout/low-stock status confirmed by retailer.
+    expected_keywords:
+      - stock
+      - inventory
+      - available
+      - out of stock
+      - stockout
+      - shortage
+      - strips
+      - bottles
+      - boxes
+      - shelf
+      - khatam
+      - bacha hai
+      - quantity
+    suggested_question: "Do you have adequate stock for our top-moving SKUs, or are any variants running below 5 days of cover?"
+
+  - id: competitor_activity
+    name: Competitor Activity Intelligence
+    priority: high
+    weight: 1.3
+    description: Rep probes which competing brands are gaining traction, pushing schemes, or filling prescriptions.
+    completion_criteria: Competitor brand name(s) or concrete rival activity (pricing/scheme/rep push) captured.
+    expected_keywords:
+      - competitor
+      - competing
+      - rival
+      - other brand
+      - alternative
+      - substitute
+      - sun pharma
+      - mankind
+      - alkem
+      - lupin
+      - dr reddy
+      - glaxo
+      - gsk
+      - abbott
+      - zydus
+      - torrent
+      - generic
+    suggested_question: "Which competing brands are currently performing best in this category, and are they offering extra trade margins?"
+
+  - id: pricing_concerns
+    name: Pricing & Margin Concerns
+    priority: medium
+    weight: 1.0
+    description: Rep checks retailer satisfaction or friction regarding MRP, PTR, PTS, or retail margin.
+    completion_criteria: Retailer stance on pricing/margins established (satisfied, complaint, or specific price gap).
+    expected_keywords:
+      - price
+      - pricing
+      - mrp
+      - ptr
+      - pts
+      - margin
+      - costly
+      - expensive
+      - rate
+      - discount
+      - percentage
+      - mehenga
+      - daam
+    suggested_question: "Are our PTR and retail margins competitive compared to the alternatives you currently stock?"
+
+  - id: product_requirements
+    name: New Product / SKU Requirements
+    priority: medium
+    weight: 1.0
+    description: Rep identifies unfulfilled product needs, missing pack sizes, or newly prescribed SKUs requested by doctors.
+    completion_criteria: Specific requested SKU, strength, pack size, or explicit confirmation of no unmet requirements.
+    expected_keywords:
+      - requirement
+      - need
+      - new sku
+      - pack size
+      - strength
+      - formulation
+      - tablet
+      - inhaler
+      - pediatric
+      - sugar free
+      - doctor asking
+      - mangwa
+      - chahiye
+    suggested_question: "Are doctors prescribing any strengths or pack sizes from our portfolio that you don't currently carry?"
+
+  - id: promotional_schemes
+    name: Promotional Schemes & Trade Offers
+    priority: medium
+    weight: 1.0
+    description: Rep explains active trade schemes, bonus strips, slab discounts, or display incentives.
+    completion_criteria: Concrete scheme terms (e.g., 10+1, % slab, bonus) communicated AND retailer reaction noted.
+    expected_keywords:
+      - scheme
+      - offer
+      - bonus
+      - free
+      - slab
+      - promotion
+      - promotional
+      - deal
+      - 10+1
+      - 10 plus 1
+      - 5+1
+      - credit note
+      - display
+      - cash discount
+    suggested_question: "Have you reviewed this month's 10+1 bonus strip scheme on our fast-moving respiratory line?"
+
+  - id: product_movement
+    name: Product Movement & Expiry Check
+    priority: medium
+    weight: 1.0
+    description: Rep checks sell-through velocity, slow-moving SKUs, or near-expiry batch risk.
+    completion_criteria: Sell-through velocity (units/week) or slow-moving/expiry status checked for existing stock.
+    expected_keywords:
+      - movement
+      - moving
+      - slow moving
+      - fast moving
+      - sell through
+      - turnover
+      - expiry
+      - near expiry
+      - batch
+      - stagnant
+      - dead stock
+      - bik raha
+      - nikal raha
+    suggested_question: "How quickly are the previous invoice batches turning over, and do you have any slow-moving or near-expiry stock?"
+
+  - id: objections
+    name: Objection Handling & Resolution
+    priority: high
+    weight: 1.2
+    description: Rep surfaces and addresses retailer hesitations (credit days, expiry returns, slow demand, price).
+    completion_criteria: Retailer objection identified AND rep provides a concrete resolution or policy response (or explicit no-objection check).
+    expected_keywords:
+      - objection
+      - concern
+      - issue
+      - problem
+      - worried
+      - hesitant
+      - credit
+      - return policy
+      - expiry return
+      - delayed delivery
+      - distributor
+      - stockist
+      - complaint
+      - dikkat
+      - pareshani
+    suggested_question: "Is there any concern around distributor delivery speed, credit terms, or expiry returns holding back your order?"
+
+  - id: order_replenishment
+    name: Order & Replenishment Close
+    priority: high
+    weight: 1.3
+    description: Rep converts discussion into a replenishment order, PO commitment, or concrete follow-up order date.
+    completion_criteria: Quantified order commitment, PO confirmation, or explicit deferred order timeline captured.
+    expected_keywords:
+      - order
+      - replenish
+      - replenishment
+      - book
+      - indent
+      - purchase order
+      - quantity
+      - send
+      - dispatch
+      - supply
+      - stockist
+      - invoice
+      - billing
+      - bhej do
+      - likh lo
+    suggested_question: "Shall we book a replenishment order for those low-stock SKUs with the stockist for tomorrow's morning delivery?"

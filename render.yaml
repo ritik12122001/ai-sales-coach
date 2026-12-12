@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: ai-sales-coach
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-render.txt && pip install --no-deps -e .
+    startCommand: uvicorn sales_coach.api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: ASR_PROVIDER
+        value: groq
+      - key: INTELLIGENCE_PROVIDER
+        value: auto
+      - key: OPENAI_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: OPENAI_MODEL
+        value: openai/gpt-oss-120b
+      - key: OPENAI_API_KEY
+        sync: false

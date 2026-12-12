@@ -1,0 +1,45 @@
+# Cost modeling parameters (USD) for POC & Production Scaling (1,000 & 10,000 audio hours)
+# Clearly distinguishes local measured compute vs published commercial API rates (as of 2026 reference estimates).
+
+models:
+  local_hybrid:
+    label: "Local Faster-Whisper (base/small INT8) + Hybrid Semantic/Rule Intelligence"
+    asr_cost_per_audio_min_usd: 0.0000
+    llm_cost_per_audio_min_usd: 0.0000
+    # Self-hosted cloud CPU/GPU amortization benchmark (e.g., AWS g4dn.xlarge @ ~$0.526/hr or c6i.4xlarge @ ~$0.68/hr)
+    # At 10x real-time throughput on g4dn.xlarge (600 audio min/compute hr): $0.526 / 600 = $0.00088/min
+    infra_cost_per_audio_min_usd: 0.0009
+    notes: "Zero per-token API fees; scales horizontally with quantized CTranslate2 + vLLM/Llama workers."
+
+  whisper_plus_gemini_flash:
+    label: "Local Faster-Whisper + Gemini 2.5 Flash (Text Structured Intelligence)"
+    asr_cost_per_audio_min_usd: 0.0009  # Amortized self-hosted Whisper worker
+    # Avg 4-min visit -> ~700 transcript input tokens + ~800 system/checklist prompt + ~900 structured output tokens
+    # Gemini 2.5 Flash (~$0.15/1M input, ~$0.60/1M output): ~$0.00076 per 4-min visit => ~$0.00019/audio min
+    llm_cost_per_audio_min_usd: 0.00025
+    infra_cost_per_audio_min_usd: 0.0001
+    notes: "Recommended production hybrid: private on-prem/VPC ASR + cheap frontier JSON reasoning."
+
+  gemini_native_audio:
+    label: "Gemini 2.5 Flash Native Audio (Single-Model End-to-End)"
+    # Gemini audio input ~32 tokens/sec = 1920 tokens/min. Audio input ~$1.00/1M tokens -> ~$0.00192/min + prompt/output
+    asr_cost_per_audio_min_usd: 0.0020
+    llm_cost_per_audio_min_usd: 0.0004
+    infra_cost_per_audio_min_usd: 0.0001
+    notes: "Lowest engineering complexity, strong multilingual/Hinglish code-switching, higher variable audio token cost."
+
+  sarvam_plus_gemini:
+    label: "Sarvam AI Saarika/Saaras ASR (Indic) + Gemini 2.5 Flash"
+    # Sarvam ASR ~₹30/hr (~$0.36/hr => $0.0060/audio min)
+    asr_cost_per_audio_min_usd: 0.0060
+    llm_cost_per_audio_min_usd: 0.00025
+    infra_cost_per_audio_min_usd: 0.0001
+    notes: "Best Indic regional code-switching accuracy across Tamil, Telugu, Marathi, Gujarati, Hindi, Bengali."
+
+  groq_whisper_plus_llm:
+    label: "Groq Whisper Large v3 Turbo ASR + Groq LLM Coaching"
+    # Groq whisper-large-v3-turbo ~$0.04/hr ($0.00067/audio min) + fast OSS LLM JSON pass
+    asr_cost_per_audio_min_usd: 0.00067
+    llm_cost_per_audio_min_usd: 0.00020
+    infra_cost_per_audio_min_usd: 0.00010
+    notes: "Sub-30s end-to-end cloud inference with minimal server RAM (~90 MB) suitable for Render Web Services."
