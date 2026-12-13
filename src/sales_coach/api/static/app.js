@@ -1,6 +1,9 @@
 let currentResult = null;
 let selectedAudioFile = null;
 let audioObjectUrl = null;
+let cachedServerHealth = null;
+let analyzeTimerHandle = null;
+let analyzePhaseLabel = "Processing audio...";
 
 // Real-time recording state
 let mediaRecorder = null;
@@ -17,6 +20,10 @@ async function init() {
   document.getElementById("analyzeBtn").addEventListener("click", runAnalysis);
   document.getElementById("resetBtn").addEventListener("click", resetAll);
   document.getElementById("downloadJsonBtn").addEventListener("click", downloadJson);
+  try {
+    const r = await fetch("/api/health");
+    if (r.ok) cachedServerHealth = await r.json();
+  } catch (_) {}
 }
 
 function setStepState(stepNum, state, statusText) {
@@ -252,7 +259,25 @@ async function runAnalysis() {
   document.getElementById("reportPanel").classList.add("hidden");
   setStepState("1", "running", "Transcribing...");
   setStepState("2", "pending", "Queued");
-  msg.textContent = "Processing audio...";
+
+  const missingCloudKeys =
+    cachedServerHealth &&
+    cachedServerHealth.asr_default === "faster_whisper" &&
+    cachedServerHealth.optional_keys_configured &&
+    !cachedServerHealth.optional_keys_configured.groq &&
+    !cachedServerHealth.optional_keys_configured.openai &&
+    !cachedServerHealth.optional_keys_configured.gemini;
+
+  analyzePhaseLabel = missingCloudKeys
+    ? "CPU transcription (add OPENAI_API_KEY in Render Environment for fast Groq AI)"
+    : "Processing audio...";
+  const analyzeStart = Date.now();
+  const updateAnalyzeClock = () => {
+    msg.textContent = `${analyzePhaseLabel} (${formatClock((Date.now() - analyzeStart) / 1000)})`;
+  };
+  updateAnalyzeClock();
+  if (analyzeTimerHandle) clearInterval(analyzeTimerHandle);
+  analyzeTimerHandle = setInterval(updateAnalyzeClock, 1000);
 
   try {
     const fd = new FormData();
@@ -286,6 +311,7 @@ async function runAnalysis() {
         const trimmed = line.trim();
         if (!trimmed) continue;
         const ev = JSON.parse(trimmed);
+        if (ev.type === "heartbeat") continue;
         if (ev.type === "error") throw new Error(ev.detail || "Pipeline error");
         if (ev.type === "result") finalResult = ev.payload;
         else if (ev.type === "stage") handleStageEvent(ev);
@@ -299,7 +325,7 @@ async function runAnalysis() {
       else if (ev.type === "stage") handleStageEvent(ev);
     }
 
-    if (!finalResult) throw new Error("Analysis returned no report.");
+    if (!finalResult) throw new Error("Analysis timed out or returned no report.");
 
     currentResult = finalResult;
     renderReport(finalResult);
@@ -310,21 +336,24 @@ async function runAnalysis() {
     document.getElementById("reportPlaceholder").classList.remove("hidden");
     msg.textContent = `Error: ${err.message}`;
   } finally {
+    if (analyzeTimerHandle) {
+      clearInterval(analyzeTimerHandle);
+      analyzeTimerHandle = null;
+    }
     btn.disabled = false;
   }
 }
 
 function handleStageEvent(ev) {
-  const msg = document.getElementById("statusMsg");
   const s = ev.stage;
 
   if (ev.status === "running") {
-    if (s === "1c") msg.textContent = "Transcribing audio...";
+    if (s === "1c") analyzePhaseLabel = "Transcribing audio...";
     else if (s === "3" || s === "2_4") {
-      msg.textContent = "Analyzing questions with AI...";
+      analyzePhaseLabel = "Analyzing questions with AI...";
       setStepState("2", "running", "Analyzing...");
     } else if (s === "5") {
-      msg.textContent = "Generating instant feedback...";
+      analyzePhaseLabel = "Generating instant feedback...";
       setStepState("2", "running", "Generating Feedback...");
     }
     return;

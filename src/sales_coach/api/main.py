@@ -219,7 +219,11 @@ async def analyze_audio_stream(
 
     async def _event_stream():
         while True:
-            item = await queue.get()
+            try:
+                item = await asyncio.wait_for(queue.get(), timeout=8.0)
+            except asyncio.TimeoutError:
+                yield json.dumps({"type": "heartbeat"}) + "\n"
+                continue
             if item is None:
                 break
             yield json.dumps(item) + "\n"

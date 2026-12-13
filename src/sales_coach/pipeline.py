@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import time
 import uuid
 from datetime import datetime
@@ -39,7 +40,9 @@ class SalesCoachPipeline:
         checklist_path: Optional[str | Path] = None,
     ) -> None:
         self.settings = settings or Settings()
-        self.preprocessor = AudioPreprocessor(target_sr=16000, apply_filters=True)
+        is_render = os.getenv("RENDER", "").strip().lower() in {"1", "true", "yes"}
+        fast_preprocess = is_render or self.settings.asr_provider.strip().lower() == "groq"
+        self.preprocessor = AudioPreprocessor(target_sr=16000, apply_filters=True, fast_mode=fast_preprocess)
         self.vad = VoiceActivityDetector(sample_rate=16000)
         self.diarizer = AcousticSpeakerAttributor(sample_rate=16000)
         self.grounder = EvidenceGrounder(fuzzy_threshold=self.settings.grounding_fuzzy_threshold)

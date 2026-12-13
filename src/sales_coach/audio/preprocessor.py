@@ -25,9 +25,10 @@ class AudioValidationError(ValueError):
 class AudioPreprocessor:
     """Validates field recordings, converts to 16kHz mono PCM WAV, and measures SNR."""
 
-    def __init__(self, target_sr: int = 16000, apply_filters: bool = True) -> None:
+    def __init__(self, target_sr: int = 16000, apply_filters: bool = True, fast_mode: bool = False) -> None:
         self.target_sr = target_sr
         self.apply_filters = apply_filters
+        self.fast_mode = fast_mode
         self.ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
 
     def validate(self, audio_path: str | Path) -> Path:
@@ -68,7 +69,7 @@ class AudioPreprocessor:
         out_folder.mkdir(parents=True, exist_ok=True)
         out_wav = out_folder / f"{src.stem}_16k_mono.wav"
 
-        filter_chain = "highpass=f=80,lowpass=f=7600,loudnorm=I=-18:TP=-1.5:LRA=11"
+        filter_chain = "highpass=f=80,lowpass=f=7600" if self.fast_mode else "highpass=f=80,lowpass=f=7600,loudnorm=I=-18:TP=-1.5:LRA=11"
         cmd = [
             self.ffmpeg_exe,
             "-y",

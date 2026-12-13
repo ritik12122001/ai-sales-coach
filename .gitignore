@@ -21,3 +21,4 @@ android-app/
 *.apk.idsig
 *.mp4
 *.webm
+*.zip
